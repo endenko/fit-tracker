@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTracker — Theo dõi tập luyện</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">💪</span> <span>FitTracker</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">📊 Dashboard</button>
+    <button class="tab" data-view="week">📅 Tuần này</button>
+    <button class="tab" data-view="log">➕ Thêm buổi tập</button>
+  </nav>
+
+  <main class="content">
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>📈 Cường độ tuần này</h2></div>
+        <div class="week-bars" id="weekBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>🏆 Bài tập phổ biến nhất</h2></div>
+        <div id="topExercises"></div>
+      </div>
+    </section>
+
+    <!-- Week -->
+    <section class="view" id="view-week">
+      <div class="week-nav">
+        <button class="nav-btn" id="btnPrevWeek">‹ Tuần trước</button>
+        <div class="week-label" id="weekLabel"></div>
+        <button class="nav-btn" id="btnNextWeek">Tuần sau ›</button>
+      </div>
+      <div class="week-days" id="weekDays"></div>
+    </section>
+
+    <!-- Log -->
+    <section class="view" id="view-log">
+      <div class="card add-card">
+        <div class="card-head"><h2>➕ Thêm buổi tập</h2></div>
+        <form id="sessionForm" class="session-form">
+          <div class="form-row">
+            <label>Ngày
+              <input id="fDate" type="date" required>
+            </label>
+            <label>Loại
+              <select id="fType">
+                <option value="cardio">🏃 Cardio</option>
+                <option value="strength">🏋️ Tạ</option>
+                <option value="yoga">🧘 Yoga</option>
+                <option value="HIIT">⚡ HIIT</option>
+                <option value="other">📝 Khác</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row three">
+            <label>Thời gian (phút)
+              <input id="fDuration" type="number" min="5" max="300" value="30" required>
+            </label>
+            <label>Calories
+              <input id="fKcal" type="number" min="0" max="800" value="250">
+            </label>
+            <label>Bài tập (phẩy)
+              <input id="fExercises" type="text" maxlength="300" placeholder="Chạy, Squat">
+            </label>
+          </div>
+          <label>Ghi chú
+            <input id="fNotes" type="text" maxlength="300" placeholder="Cảm nhận...">
+          </label>
+          <button type="submit" class="btn-primary">💾 Lưu buổi tập</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📜 Lịch sử buổi tập</h2></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">FitTracker · Theo dõi tập luyện — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
